@@ -1796,6 +1796,23 @@ textarea.ux-inline-copy,#ux-copy-value{width:100%;min-height:9rem;padding:.8rem 
     .hero-strip::before{display:block}
   }
   @container hero (min-height:23rem){.hero-line{font-size:2.3rem}}
+  /* an upright phone always shows the whole picture: the box never gets too short for it, and the rest tightens to make room */
+  @media (max-aspect-ratio:1/1){
+    #view-home[data-active]{grid-template-rows:minmax(19.75rem,1fr) auto auto}
+    @container hero (min-height:18rem){.scene{--w:min(97cqw,calc(2.3*(100cqh - 9rem)));bottom:calc(3.15rem - .1725*var(--w))}.hero-note{text-shadow:0 0 .35rem #0d1b13,0 0 .9rem #0d1b13}}
+  }
+  @media (max-aspect-ratio:1/1) and (max-height:800px) and (min-width:410px){
+    .view#view-home{padding-top:.5rem;gap:.5rem}
+    #view-home .banks-title{font-size:1.05rem;line-height:1.2}
+    #view-home .finder{height:2.7rem;margin-top:.4rem}
+    #view-home .keypad{gap:.5rem;margin-top:.5rem;grid-auto-rows:4.9rem}
+    #view-home .keypad:empty{min-height:10.3rem}
+    #view-home .key{padding:.4rem .7rem .45rem}
+    #view-home .key-footer{left:.7rem;top:.4rem}
+    #view-home .key-art{width:4.3rem}
+    #view-home .key-name{font-size:.98rem}
+    #view-home .key-summary{margin-top:0;font-size:.74rem}
+  }
   .m-banks{display:flex;flex-direction:column;min-width:0}
   .banks-title{font-size:1.2rem}
   .finder{height:3rem;margin-top:.55rem;border-radius:1rem;font-size:1rem}
